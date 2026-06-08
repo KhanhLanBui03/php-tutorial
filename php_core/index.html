@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Core for Java Developers - Learning Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">🐘</div>
+                <div class="brand-text">
+                    <h2>PHP Core</h2>
+                    <span>For Java Developers</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="tab-welcome" id="btn-tab-welcome">
+                    <span class="icon">👋</span> Welcome
+                </button>
+                <button class="nav-item" data-tab="tab-lifecycle" id="btn-tab-lifecycle">
+                    <span class="icon">🔄</span> Execution Model
+                </button>
+                <button class="nav-item" data-tab="tab-comparison" id="btn-tab-comparison">
+                    <span class="icon">⚖️</span> Syntax Matchup
+                </button>
+                <button class="nav-item" data-tab="tab-oop" id="btn-tab-oop">
+                    <span class="icon">🧱</span> OOP & Traits
+                </button>
+                <button class="nav-item" data-tab="tab-database" id="btn-tab-database">
+                    <span class="icon">💾</span> PDO vs. JDBC
+                </button>
+                <button class="nav-item" data-tab="tab-laravel" id="btn-tab-laravel">
+                    <span class="icon">🚀</span> Spring to Laravel
+                </button>
+                <button class="nav-item" data-tab="tab-quiz" id="btn-tab-quiz">
+                    <span class="icon">📝</span> Readiness Quiz
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Ready for day 1! 🚀</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="header">
+                <h1>PHP Core Bootcamp Portal</h1>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search syntax (e.g. List, Map, Class)...">
+                </div>
+            </header>
+
+            <!-- Tab Content: Welcome -->
+            <section id="tab-welcome" class="tab-content active">
+                <div class="welcome-card">
+                    <div class="welcome-badge">INTERNSHIP PREP</div>
+                    <h2>Welcome to PHP!</h2>
+                    <p class="welcome-desc">
+                        As a Java developer, you already understand OOP, class loaders, databases, and MVC architectures.
+                        PHP is highly approachable, but has different fundamentals (dynamic typing, request-based execution, and massive array flexibility).
+                        Use this dashboard to get up to speed in under an hour.
+                    </p>
+                    <div class="cli-command-info">
+                        <h3>📁 Local CLI Examples Inside <code>examples/</code>:</h3>
+                        <p>Open a terminal in the folder and run these directly using the PHP CLI interpreter to inspect details:</p>
+                        <div class="code-grid">
+                            <div class="cli-item">
+                                <code>php examples/01_variables_types.php</code>
+                                <span>Strict types & coercion</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/02_arrays_and_iteration.php</code>
+                                <span>PHP's unified array power</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/03_oop_namespaces.php</code>
+                                <span>Constructors, static & packages</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/04_interfaces_traits.php</code>
+                                <span>Horizontal code reuse</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/05_exception_handling.php</code>
+                                <span>Null safe, match & try-catch</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/06_database_pdo.php</code>
+                                <span>SQLite in-memory PDO tests</span>
+                            </div>
+                            <div class="cli-item">
+                                <code>php examples/07_laravel_overview.php</code>
+                                <span>Laravel cheat sheet</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Shared Nothing</h3>
+                        <p>PHP boots, runs, and dies on every request. No shared memory leaks between users!</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Strict Typing</h3>
+                        <p>Enable strict type safety dynamically using <code>declare(strict_types=1);</code>.</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Composer</h3>
+                        <p>The PHP packages manager (Maven/Gradle equivalent) that does auto-loading out of the box.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Execution Model -->
+            <section id="tab-lifecycle" class="tab-content">
+                <h2>The Execution Model: JVM vs. PHP-FPM</h2>
+                <p class="section-desc">The biggest conceptual hurdle for Java developers is the execution life-cycle. Understating this prevents major architecture bugs.</p>
+                
+                <div class="lifecycle-comparison">
+                    <div class="compare-card java">
+                        <h3>☕ Java (JVM / Spring Boot)</h3>
+                        <ul>
+                            <li><strong>State is Persistent:</strong> The server (Tomcat/Netty) starts up once and keeps running. Beans are singleton by default.</li>
+                            <li><strong>Thread-per-Request:</strong> Requests are processed concurrently inside the same JVM memory space using threads.</li>
+                            <li><strong>Static variables:</strong> Shared across all active sessions and requests. Great for global state, but prone to memory leaks.</li>
+                        </ul>
+                    </div>
+                    <div class="compare-card php">
+                        <h3>🐘 PHP (Shared-Nothing / FPM)</h3>
+                        <ul>
+                            <li><strong>Isolated Requests:</strong> PHP executes sequentially. When an HTTP request arrives, the web server passes it to PHP-FPM, which spawns/reuses a thread to execute the code.</li>
+                            <li><strong>Fresh State:</strong> Variables, classes, database connections, and configurations are initialized from scratch, then completely wiped out after the request completes.</li>
+                            <li><strong>No Memory Leaks:</strong> Statics do NOT persist across requests. You don't need to worry about race conditions or state pollution between users.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Syntax Comparison -->
+            <section id="tab-comparison" class="tab-content">
+                <h2>Java vs. PHP Quick Syntax Matchup</h2>
+                <p class="section-desc">Search above or browse the quick equivalent mappings below.</p>
+
+                <div class="syntax-cards-container" id="syntax-container">
+                    <!-- Variable -->
+                    <div class="syntax-card" data-tags="variable type types declare float int string">
+                        <div class="card-header">
+                            <h3>Variables & Constants</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block-pair">
+                                <div class="lang-block">
+                                    <h4>Java</h4>
+                                    <pre><code>final String name = "Alice";
+int age = 25;</code></pre>
+                                </div>
+                                <div class="lang-block">
+                                    <h4>PHP</h4>
+                                    <pre><code>const NAME = "Alice"; // or define()
+$age = 25; // starts with $</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collections / Arrays -->
+                    <div class="syntax-card" data-tags="list map array hashmap arraylist collections">
+                        <div class="card-header">
+                            <h3>Lists and Maps vs. Unified Arrays</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block-pair">
+                                <div class="lang-block">
+                                    <h4>Java (List & Map)</h4>
+                                    <pre><code>List&lt;String&gt; list = List.of("A", "B");
+Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("key", 42);</code></pre>
+                                </div>
+                                <div class="lang-block">
+                                    <h4>PHP (Unified Array)</h4>
+                                    <pre><code>$list = ["A", "B"];
+$map = ["key" => 42];
+$map["newKey"] = 100;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Print / Println -->
+                    <div class="syntax-card" data-tags="print println log output debug var_dump">
+                        <div class="card-header">
+                            <h3>Logging / Debug Output</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block-pair">
+                                <div class="lang-block">
+                                    <h4>Java</h4>
+                                    <pre><code>System.out.println("Value: " + val);
+// Debugging objects requires custom toString() or serialization</code></pre>
+                                </div>
+                                <div class="lang-block">
+                                    <h4>PHP</h4>
+                                    <pre><code>echo "Value: " . $val . "\n";
+var_dump($object); // detailed dump
+print_r($array); // pretty print</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concat -->
+                    <div class="syntax-card" data-tags="string concatenation dot plus">
+                        <div class="card-header">
+                            <h3>String Concatenation & Interpolation</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block-pair">
+                                <div class="lang-block">
+                                    <h4>Java</h4>
+                                    <pre><code>String full = first + " " + last;</code></pre>
+                                </div>
+                                <div class="lang-block">
+                                    <h4>PHP</h4>
+                                    <pre><code>$full = $first . " " . $last; // Use DOT
+$interpolated = "Name: $first $last";</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: OOP & Traits -->
+            <section id="tab-oop" class="tab-content">
+                <h2>Object-Oriented Programming & Code Reuse</h2>
+                
+                <div class="oop-grid">
+                    <div class="oop-text">
+                        <h3>Key Differences in OOP</h3>
+                        <ul>
+                            <li><strong>Mandatory <code>$this-></code>:</strong> Unlike Java, you cannot omit <code>$this-></code> when accessing member properties or calling member methods within a class.</li>
+                            <li><strong>Arrow/Object Access operator:</strong> PHP uses `->` for object properties/methods and `::` for static properties/methods/constants. (Java uses dot `.` for all of them).</li>
+                            <li><strong>Constructor Property Promotion:</strong> Modern PHP 8+ allows variables declared in constructor signature to automatically become class fields.</li>
+                        </ul>
+                    </div>
+
+                    <div class="trait-highlight">
+                        <h3>What is a PHP Trait?</h3>
+                        <p>
+                            Java doesn't have multiple inheritance, but supports default methods in interfaces.
+                            PHP has **Traits**, which allow you to inject properties and fully implemented methods horizontally into any class. It is a powerful way to avoid deep inheritance hierarchies.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Code Demo: Constructor Property Promotion & Traits</h3>
+                    <pre><code>&lt;?php
+declare(strict_types=1);
+
+trait Auditable {
+    public function log(string $msg) {
+        echo "Log: $msg";
+    }
+}
+
+class Product {
+    use Auditable; // Import all methods from trait
+
+    // Java-like Constructor promotion
+    public function __construct(
+        private string $name,
+        public float $price
+    ) {}
+
+    public function getName(): string {
+        return $this->name; // $this-> is MANDATORY
+    }
+}
+
+$p = new Product("Laptop", 1200.0);
+$p->log("Created " . $p->getName()); // Accessing trait method and class method
+</code></pre>
+                </div>
+            </section>
+
+            <!-- Tab Content: Database -->
+            <section id="tab-database" class="tab-content">
+                <h2>Database Access: PDO vs. JDBC</h2>
+                <p class="section-desc">In Java, you use JDBC or Spring Data JPA. In PHP Core, the standard is <strong>PDO (PHP Data Objects)</strong>. PDO offers a clean API supporting prepared statements for secure, SQL-injection-resistant database queries.</p>
+
+                <div class="db-comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Java (JDBC)</th>
+                                <th>PHP (PDO)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Driver Loading</strong></td>
+                                <td><code>Class.forName("com.mysql.cj.jdbc.Driver")</code></td>
+                                <td>Automatic based on connection string (DSN).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Connection</strong></td>
+                                <td><code>DriverManager.getConnection(url, user, pass)</code></td>
+                                <td><code>new PDO("mysql:host=localhost;dbname=test", $user, $pass)</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prepared Query</strong></td>
+                                <td><code>PreparedStatement stmt = conn.prepareStatement("...")</code></td>
+                                <td><code>$stmt = $pdo->prepare("...")</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parameter binding</strong></td>
+                                <td>Indexed: <code>stmt.setString(1, val)</code></td>
+                                <td>Named parameters: <code>$stmt->execute([':key' => $val])</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exception mode</strong></td>
+                                <td>Throws checked <code>SQLException</code> by default.</td>
+                                <td>Can trigger warnings or throw <code>PDOException</code> (recommended).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab Content: Spring to Laravel -->
+            <section id="tab-laravel" class="tab-content">
+                <h2>Transitioning from Spring Boot to Laravel</h2>
+                <p class="section-desc">Since your workspace has Laravel files open, here is how Spring Boot architectural concepts map directly to Laravel.</p>
+
+                <div class="laravel-map-grid">
+                    <div class="map-card">
+                        <div class="map-icon">🛤️</div>
+                        <h3>Routing & Controller</h3>
+                        <p><strong>Spring:</strong> <code>@GetMapping("/products")</code>, <code>@RestController</code></p>
+                        <p><strong>Laravel:</strong> <code>Route::get('/products', [ProductController::class, 'index']);</code> in <code>routes/web.php</code></p>
+                    </div>
+                    <div class="map-card">
+                        <div class="map-icon">📦</div>
+                        <h3>ORM & Entities</h3>
+                        <p><strong>Spring:</strong> Hibernate/JPA. <code>@Entity</code> classes with getters/setters and separate Repositories.</p>
+                        <p><strong>Laravel:</strong> Eloquent ORM. Active Record. The model inherits <code>Model</code> class and database operations are directly performed on it. properties are dynamically resolved. No boilerplate getters/setters!</p>
+                    </div>
+                    <div class="map-card">
+                        <div class="map-icon">🎨</div>
+                        <h3>Templating</h3>
+                        <p><strong>Spring:</strong> Thymeleaf (HTML templates using custom tags/attributes).</p>
+                        <p><strong>Laravel:</strong> Blade engine. Full PHP expression embedding using <code>{{ $var }}</code>, layouts with <code>@extends</code>, sections, and directives.</p>
+                    </div>
+                    <div class="map-card">
+                        <div class="map-icon">⚡</div>
+                        <h3>Build & Packages</h3>
+                        <p><strong>Spring:</strong> Maven (pom.xml) or Gradle (build.gradle).</p>
+                        <p><strong>Laravel:</strong> Composer (composer.json) for libraries, and NPM/Vite for frontend assets.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: Quiz -->
+            <section id="tab-quiz" class="tab-content">
+                <h2>Interactive Internship Readiness Quiz</h2>
+                <p class="section-desc">Quickly assess your PHP core knowledge before starting tomorrow. Let's test your Java-to-PHP transition!</p>
+
+                <div class="quiz-container" id="quiz-container">
+                    <!-- Quiz cards will be injected by JavaScript -->
+                    <div id="quiz-question-box"></div>
+                    <div id="quiz-options-box"></div>
+                    <button class="primary-btn" id="next-quiz-btn" style="display:none;">Next Question</button>
+                    <div id="quiz-feedback" class="quiz-feedback"></div>
+                    <div id="quiz-score" class="quiz-score" style="display:none;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main JS Code -->
+    <script src="script.js"></script>
+</body>
+</html>
